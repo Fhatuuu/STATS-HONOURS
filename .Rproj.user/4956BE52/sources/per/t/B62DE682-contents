@@ -1,0 +1,325 @@
+---
+title: "Quarto Tips and Tricks"
+format: 
+  pdf:
+    number-sections: true
+    toc: true
+pdf-engine: pdflatex
+embed-resources: true
+execute: 
+  echo: true
+  eval: true
+knitr:
+  opts_chunk:
+    fig.path: figs/
+bibliography: skeleton.bib
+---
+
+# Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+<https://quarto.org/docs/get-started/hello/rstudio.html>
+
+<https://quarto.org/docs/guide/>
+
+See the Outline window to the right of the script window. Very useful to find specific sections in your long file. And at the bottom of the script window is an option to find sections and specific code chunks.
+
+## Getting it to work with RStudio
+
+As far as I know, quarto comes with RStudio. The only extra thing you might have to install is the `rmarkdown` package.
+
+# Working Directories and File Paths
+
+Never set your working directory inside a .qmd (or .Rmd) file! Everybody has different working directories.
+
+You can use relative paths for your data and figures.
+
+```{r}
+#| eval: false
+
+dat <- data.frame(x = rnorm(5), y = rnorm(5))
+dir.create(file.path(getwd(), "data"))
+write.csv(dat, file = "./data/data.csv")
+file.exists("./data/")
+
+(dat_new <- read.csv("./data/data.csv"))
+
+```
+
+```{r figure-save}
+#| fig-show: hide
+#| fig-format: pdf
+
+plot(rnorm(100), rnorm(100), las = 1, pch = 19, col = "slateblue")
+```
+
+![](/figs/figure-save-1.pdf)
+
+In the yaml we have specified that it should save figures in the subdirectory figs. If you name the code chunk (figure-save here), the figures are saved with the code chunk name plus a number (figure-save-1.pdf here).
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+1 + 1
+```
+
+You can add options to the code chunks like this
+
+```{r}
+#| echo: true
+#| output: asis   # true, false
+#| eval: false
+
+2 * 2
+```
+
+The `echo: true` has the effect that the code chunk is printed in the document. The code chunk options are not printed. See the .qmd file for the actual settings used.
+
+In the above code chunk I set some default options:
+
+Use `echo: false` if you don't want to see the code in the document. This is usually the case for assignments.
+
+```{r cars}
+summary(cars)
+```
+
+### Global Chunk Options
+
+If you want the same chunk options for all chunks (global chunk options) you can set these under `execute` in the YAML (this is the part that is at the top of this file). E.g., see the yaml of this .qmd document.
+
+# Equations
+
+Inline: $\mu + \alpha$
+
+Make sure there are no spaces directly after the first or directly before the last dollar sign.
+
+Own line:
+
+$$\mu + \alpha$$
+
+# Text Colour
+
+[this text in red]{style="color:red"} works for html output
+
+\textcolor{red}{this text in red} for pdf output
+
+# Figures
+
+## Including Plots
+
+The following code will add a plot to your document.
+
+```{r pressure}
+#| echo: false
+
+plot(pressure)
+```
+
+Note that the `echo: false` option was added to the code chunk to prevent printing of the R code that generated the plot.
+
+![Elephant](elephant.png)
+
+![Elephant](elephant.png){width="10in"}
+
+<!-- ![Elephant](elephant.png){width=80%} -->
+
+## Size / Scaling of Figures
+
+-   `out.width = "50%"`
+
+```{r, out.width = "50%"}
+
+plot(cars)
+```
+
+```{r}
+#| layout-ncol: 2
+#| fig-cap: 
+#|   - "Speed and Stopping Distances of Cars"
+#|   - "Vapor Pressure of Mercury as a Function of Temperature"
+
+plot(cars)
+plot(pressure)
+```
+
+```{r}
+#| label: fig-charts2
+#| fig-cap: "Charts"
+#| fig-subcap: 
+#|   - "Cars"
+#|   - "Pressure"
+#| layout-ncol: 2
+
+plot(cars)
+plot(pressure)
+```
+
+```{r}
+#| fig-width: 5
+#| fig-height: 5
+
+plot(cars)
+```
+
+## Figure Captions and Layout
+
+## Figure Captions
+
+```{r}
+#| fig-cap: "Fitted quadratic relationship between distance to stop and speed."
+#| fig-show: asis
+
+plot(cars)
+```
+
+```{r}
+#| layout-ncol: 2
+#| fig-cap: 
+#|   - "Speed and Stopping Distances of Cars"
+#|   - "Vapor Pressure of Mercury as a Function of Temperature"
+
+plot(cars)
+plot(pressure)
+```
+
+```{r}
+#| label: fig-charts
+#| fig-cap: "Charts"
+#| fig-subcap: 
+#|   - "Cars"
+#|   - "Pressure"
+#| layout-ncol: 2
+
+plot(cars)
+plot(pressure)
+```
+
+```{r}
+#| fig-width: 5
+#| fig-height: 5
+
+plot(cars)
+```
+
+# Tables
+
+| Default | Left | Right | Center |
+|---------|:-----|------:|:------:|
+| 12      | 12   |    12 |   12   |
+| 123     | 123  |   123 |  123   |
+| 1       | 1    |     1 |   1    |
+
+: Demonstration of pipe table syntax
+
+```{r}
+#| label: tbl-cars
+#| tbl-cap: "Cars"
+#| tbl-colwidths: [60,40]
+
+knitr::kable(head(cars))
+```
+
+\begin{table}
+\caption{Table with LaTeX}
+\begin{tabular}{ll}
+a & b\\
+c & ddd \\
+\end{tabular}
+\end{table}
+
+# Special Box for Notes, Tips
+
+::: callout-note
+Note that there are five types of callouts, including: `note`, `tip`, `warning`, `caution`, and `important`.
+:::
+
+<https://quarto.org/docs/authoring/markdown-basics.html#divs-and-spans>
+
+# Page Layout
+
+<https://quarto.org/docs/authoring/article-layout.html>
+
+## Insert Chapters or other documents
+
+# Special Box for Notes, Tips
+
+::: callout-note
+Note that there are five types of callouts, including: `note`, `tip`, `warning`, `caution`, and `important`.
+:::
+
+<https://quarto.org/docs/authoring/markdown-basics.html#divs-and-spans>
+
+# Reference a value
+
+To reference a value generated by R, stored in a variable `x`, write
+
+r x
+
+inside single back ticks. Same as you would show inline code, just with the initial `r`.
+
+```{r}
+x_mean <- mean(rnorm(100))
+```
+
+The mean of 100 randomly generated standard normal values was `r round(x_mean, 3)`. Really useful, because the value will change every time you run the code / render the document.
+
+# Cross-references {#sec-crossref}
+
+<https://quarto.org/docs/authoring/cross-references.html>
+
+![](elephant.png){#fig-elephant}
+
+The presence of the label (#fig-elephant) makes this figure referenceable. This enables you to use the following syntax to refer to it elsewhere in the document:
+
+See @fig-elephant for an illustration.
+
+Unless you are creating a cross-reference, avoid using the reserved cross-reference prefixes for code cell labels (e.g. set using the label code cell option) and element IDs (set using a \# in an attribute).
+
+The reserved prefixes are: fig, tbl, lst, tip, nte, wrn, imp, cau, thm, lem, cor, prp, cnj, def, exm, exr, sol, rem, eq, sec.
+
+Also avoid using underscores (\_) in labels and IDs as this can cause problems when rendering to PDF with LaTeX.
+
+::: {#tbl-letters}
+| Col1 | Col2 | Col3 |
+|------|------|------|
+| A    | B    | C    |
+| E    | F    | G    |
+| A    | G    | G    |
+
+My Caption
+:::
+
+Refer to @sec-crossref, @tbl-letters, @fig-elephant.
+
+For numbered sections one needs to enable numbered sections (in yaml).
+
+$$ 
+\bar{h}_m = \frac{1}{m} \sum_{j=1}^m h(x_j)
+$$ {#eq-MCaverage}
+
+See @eq-MCaverage.
+
+And for citations:
+
+@boos_introduction_2003 talks about bootstrapping.
+
+# Citations
+
+<https://quarto.org/docs/authoring/citations.html>
+
+Add your bib file to the yaml as follows:
+
+```         
+bibliography: references.bib
+```
+
+---
+nocite: |
+  @R-base
+---
+
+::: {#refs}
+:::
