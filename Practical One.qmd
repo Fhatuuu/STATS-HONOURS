@@ -1,3 +1,33 @@
 # Practical One
 
-## Question one
+## Part One
+
+```{r}
+df = airquality
+
+
+```
+
+Checking for nulls or whatever
+
+```{r}
+NaR = c()
+for (rows in 1:nrow(df)){
+  
+  for (cols in 1: ncol(df)){
+    
+    if (is.na(df[rows, cols])){
+      NaR <- c(NaR, rows)
+      
+    }
+  }
+  
+}
+print(NaR)
+```
+
+## Part Two
+
+Finding the mean, sd, min and, max of the Temperature & Ozone layer
+
+First
