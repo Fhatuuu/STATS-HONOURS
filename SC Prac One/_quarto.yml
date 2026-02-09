@@ -1,0 +1,24 @@
+project:
+  type: book
+  output-dir: docs
+  
+book:
+  title: "Statistical Computing Prac One"
+  author:  "Fhatuwani Mokwenda"
+  sidebar:
+    border: true
+    background: light
+    position: right
+  chapters:
+    - index.qmd
+    - Practical One.qmd
+    - Prac Three.qmd
+    - Practical Four.qmd
+format:
+  html:
+    theme: cyborg
+    toc: true
+    toc-depth: 3
+    toc-location: right
+  
+

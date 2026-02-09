@@ -1,0 +1,152 @@
+[
+  {
+    "objectID": "Practical One.html",
+    "href": "Practical One.html",
+    "title": "2  Practical One",
+    "section": "",
+    "text": "2.1 Part One\nFhatuwani Mokwenda\nNote: I had to use a different dataset, cause airquality is pissssing me off.\ndf &lt;- airquality\nChecking for nulls or whatever\nNaR = c()\nfor (rows in 1:nrow(df)){\n  \n  for (cols in 1: ncol(df)){\n    \n    if (is.na(df[rows, cols])){\n      NaR &lt;- c(NaR, rows)\n      \n    }\n  }\n  \n}\nprint(NaR)\n\n [1]   5   5   6  10  11  25  26  27  27  32  33  34  35  36  37  39  42  43  45\n[20]  46  52  53  54  55  56  57  58  59  60  61  65  72  75  83  84  96  97  98\n[39] 102 103 107 115 119 150",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>**Practical One**</span>"
+    ]
+  },
+  {
+    "objectID": "Practical One.html#part-two",
+    "href": "Practical One.html#part-two",
+    "title": "2  Practical One",
+    "section": "2.2 Part Two",
+    "text": "2.2 Part Two\nFinding the mean, sd, min and, max of the Temperature and Ozone\nSince there are no nulls, this is pretty straight forward\n\n2.2.1 1. Looking at Temperature\n\n2.2.1.1 Mean\n\nmean(df$Temp)\n\n[1] 77.88235\n\n\n\n\n2.2.1.2 Standard Deviation\n\nsd(df$Temp)\n\n[1] 9.46527\n\n\n\n\n2.2.1.3 Min and Max\nNote: Using Glue library for easy “fstrings”\n\nmin = min(df$Temp)\nmax = max(df$Temp)\n\nglue(\"max = {max}\")\n\nmax = 97\n\nglue(\"min = {min}\")\n\nmin = 56\n\n\n\n\n\n2.2.2 2. Looking at Ozone\nHave to remove NA rows first from df\n\nnew.df &lt;- df[-NaR,]\n\n\n2.2.2.1 Mean\n\nmean(new.df$Ozone)\n\n[1] 42.0991\n\n\n\n\n2.2.2.2 Standard Deviation\n\nsd(new.df$Ozone)\n\n[1] 33.27597\n\n\n\n\n2.2.2.3 Min and Max\nNote: Using Glue library for easy “fstrings”\n\nmin = min(new.df$Ozone)\nmax = max(new.df$Ozone)\n\nglue(\"max = {max}\")\n\nmax = 168\n\nglue(\"min = {min}\")\n\nmin = 1",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>**Practical One**</span>"
+    ]
+  },
+  {
+    "objectID": "Practical One.html#part-three",
+    "href": "Practical One.html#part-three",
+    "title": "2  Practical One",
+    "section": "2.3 Part Three",
+    "text": "2.3 Part Three\nLinear regression, but instead of using lm()… we’re using vector calculations!!!\n\n# predictor X -- no intercepts\nx &lt;- as.matrix(cars$speed)\n# response Y\ny &lt;- as.matrix(cars$dist)\n\n# Add a column of 1s to the predictor\nX &lt;- cbind(1, x)\n\n# beta calculation\nbeta_hat &lt;- solve(t(X) %*% X) %*% t(X) %*% y\nbeta_hat\n\n           [,1]\n[1,] -17.579095\n[2,]   3.932409",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>**Practical One**</span>"
+    ]
+  },
+  {
+    "objectID": "Practical One.html#part-four",
+    "href": "Practical One.html#part-four",
+    "title": "2  Practical One",
+    "section": "2.4 Part Four",
+    "text": "2.4 Part Four\nChecking Part Three\n\ncoef(lm(dist~speed, data = cars))\n\n(Intercept)       speed \n -17.579095    3.932409 \n\n\nWe get the same thing !!!!!!!!\nThats it.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>**Practical One**</span>"
+    ]
+  },
+  {
+    "objectID": "Prac Three.html",
+    "href": "Prac Three.html",
+    "title": "3  Prac Three",
+    "section": "",
+    "text": "4 Practical Three",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Prac Three</span>"
+    ]
+  },
+  {
+    "objectID": "Prac Three.html#plot-curve-function",
+    "href": "Prac Three.html#plot-curve-function",
+    "title": "3  Prac Three",
+    "section": "4.1 Plot curve / function",
+    "text": "4.1 Plot curve / function\nPlot the function \\(f(x) = \\sin(x)\\) for \\(x \\in [-2, 2]\\).\n\nplot(sin, -2, 2)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Prac Three</span>"
+    ]
+  },
+  {
+    "objectID": "Prac Three.html#qq-plot",
+    "href": "Prac Three.html#qq-plot",
+    "title": "3  Prac Three",
+    "section": "4.2 QQ-plot",
+    "text": "4.2 QQ-plot\nGenerate 1000 values from a \\(t\\)-distribution with 1 degree of freedom.\nConstruct a QQ-plot with 95% probability bands (envelopes) to check whether the above values come from a standard normal distribution. You can only use use rnorm(), but not qnorm, dnorm, pnorm, or R’s qqplot functions.\n\n#step 1: generate random values from t-dist w/ 1 dof\nset.seed(2025)\nt.samples &lt;- rt(1000, df = 1)\nt.sorted &lt;- sort(t.samples)\n\n# for visualisation:\nt.testing &lt;- quantile(t.sorted, c(0.005, 0.995))\n\n# step 2: simulate normal samples to get ref quantiles\nnorm.samples &lt;- matrix(NA, nrow = 1000, ncol = 2000)\n\nfor( i in 1: 2000){\n  norm.samples[, i] &lt;- sort(rnorm(1000))\n}\nnorm_ref &lt;- rowMeans(norm.samples)\n\n# step 3: build 95% envelopes\nlower &lt;- apply(norm.samples, 1, quantile, probs = 0.025)\nupper&lt;- apply(norm.samples, 1, quantile, probs = 0.975)\n\nNow that we got our samples and envelopes, we’re going to plot the t-values and then fit a straight line for the normals\n\nplot( norm_ref, t.sorted,\n      pch = 19, cex = 0.5,\n      ylim = t.testing,\n      xlab = \"Simulated Normal Quantiles\",\n      ylab = \"Sample QUantiles ( t-dist w/ df = 1\",\n      main = \"QQ plot vx Normal w/ 95% Envelopes\")\n\nlines(norm_ref, lower, col = \"red\", lwd = 2)\nlines(norm_ref, upper, col = \"blue\", lwd = 2)\nabline(0, 1, lwd = 2)\n\n\n\n\n\n\n\n\n\n4.2.1 Checking solution using the car library\n\nlibrary(car)\n\nLoading required package: carData\n\n\nWarning: package 'carData' was built under R version 4.3.3\n\nset.seed(2025)\nx &lt;- rt(1000, df =1)\nqqPlot(x, envelope = 0.95, ylim = c(-5, 5))\n\n\n\n\n\n\n\n\n[1] 714 486\n\n\nThat’s it.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Prac Three</span>"
+    ]
+  },
+  {
+    "objectID": "Practical Four.html",
+    "href": "Practical Four.html",
+    "title": "4  Practical Four",
+    "section": "",
+    "text": "5 Question One\nDisplaying the flights dataset.\n# Note -- already a tibble object so no need to convert!\ndata &lt;- flights\nclass(data)\n\n[1] \"tbl_df\"     \"tbl\"        \"data.frame\"\nShowing the flights data:\ndata\n\n# A tibble: 336,776 × 19\n    year month   day dep_time sched_dep_time dep_delay arr_time sched_arr_time\n   &lt;int&gt; &lt;int&gt; &lt;int&gt;    &lt;int&gt;          &lt;int&gt;     &lt;dbl&gt;    &lt;int&gt;          &lt;int&gt;\n 1  2013     1     1      517            515         2      830            819\n 2  2013     1     1      533            529         4      850            830\n 3  2013     1     1      542            540         2      923            850\n 4  2013     1     1      544            545        -1     1004           1022\n 5  2013     1     1      554            600        -6      812            837\n 6  2013     1     1      554            558        -4      740            728\n 7  2013     1     1      555            600        -5      913            854\n 8  2013     1     1      557            600        -3      709            723\n 9  2013     1     1      557            600        -3      838            846\n10  2013     1     1      558            600        -2      753            745\n# ℹ 336,766 more rows\n# ℹ 11 more variables: arr_delay &lt;dbl&gt;, carrier &lt;chr&gt;, flight &lt;int&gt;,\n#   tailnum &lt;chr&gt;, origin &lt;chr&gt;, dest &lt;chr&gt;, air_time &lt;dbl&gt;, distance &lt;dbl&gt;,\n#   hour &lt;dbl&gt;, minute &lt;dbl&gt;, time_hour &lt;dttm&gt;",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Practical Four</span>"
+    ]
+  },
+  {
+    "objectID": "Practical Four.html#understanding-this-code-cause-wth",
+    "href": "Practical Four.html#understanding-this-code-cause-wth",
+    "title": "4  Practical Four",
+    "section": "6.1 Understanding this code cause wth…",
+    "text": "6.1 Understanding this code cause wth…\n\nflight1 &lt;- flights[flights$month == 1, ]\ncarrier_vec &lt;- unique(flight1$carrier)\n\ncarrier_dist_vec_mean &lt;- numeric(length(carrier_vec))\ncarrier_dist_vec_sd &lt;- numeric(length(carrier_vec))\nfor (i in seq_along(carrier_vec)) {\n  carrier_dist_vec_mean[i] &lt;- mean(\n    flight1$distance[flight1$carrier == carrier_vec[i]]\n   )\n  carrier_dist_vec_sd[i] &lt;- sd(\n    flight1$distance[flight1$carrier == carrier_vec[i]]\n  )\n}\ndist_tbl &lt;- tibble(\n  carrier = carrier_vec,\n  mean_distance = carrier_dist_vec_mean,\n  sd_distance = carrier_dist_vec_sd\n)\ndist_tbl[order(dist_tbl$mean_distance), ]\n\n# A tibble: 16 × 3\n   carrier mean_distance sd_distance\n   &lt;chr&gt;           &lt;dbl&gt;       &lt;dbl&gt;\n 1 YV               229          0  \n 2 9E               476.       334. \n 3 EV               522.       294. \n 4 US               536.       553. \n 5 MQ               566.       223. \n 6 FL               691.       142. \n 7 OO               733         NA  \n 8 WN               942.       496. \n 9 B6              1062.       681. \n10 DL              1220.       644. \n11 AA              1350.       626. \n12 UA              1462.       778. \n13 F9              1620          0  \n14 AS              2402          0  \n15 VX              2495.        98.2\n16 HA              4983          0  \n\n\nWhat this code actually does:\n\nflights1 is columns wherein month is = 1\ncarries_vec is a vector of all flight carriers in month 1\nfor loop: essentially for each of the unique carries, calculate the mean and standard deviation and store them in carrier_dist_vec_mean/sd respectively\nthe a tibble object is made where it is a matrix(IG) with columns carrier, mean_distance &, sd_distance\nfinal line is ordering the data by an ascending order of the means.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Practical Four</span>"
+    ]
+  },
+  {
+    "objectID": "Practical Four.html#writing-the-above-code-using-dplyr",
+    "href": "Practical Four.html#writing-the-above-code-using-dplyr",
+    "title": "4  Practical Four",
+    "section": "6.2 Writing the above code using dplyr",
+    "text": "6.2 Writing the above code using dplyr\n\ndata |&gt; \n  filter(month == 1) |&gt; \n  group_by(carrier) |&gt; \n  summarise( mean_distance = mean(distance, na.rm = TRUE),\n             sd_distance = sd(distance, na.rm = TRUE)) |&gt; \n  arrange(mean_distance)\n\n# A tibble: 16 × 3\n   carrier mean_distance sd_distance\n   &lt;chr&gt;           &lt;dbl&gt;       &lt;dbl&gt;\n 1 YV               229          0  \n 2 9E               476.       334. \n 3 EV               522.       294. \n 4 US               536.       553. \n 5 MQ               566.       223. \n 6 FL               691.       142. \n 7 OO               733         NA  \n 8 WN               942.       496. \n 9 B6              1062.       681. \n10 DL              1220.       644. \n11 AA              1350.       626. \n12 UA              1462.       778. \n13 F9              1620          0  \n14 AS              2402          0  \n15 VX              2495.        98.2\n16 HA              4983          0",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Practical Four</span>"
+    ]
+  },
+  {
+    "objectID": "Practical Four.html#identifying-routes-that-more-than-one-airline-flies",
+    "href": "Practical Four.html#identifying-routes-that-more-than-one-airline-flies",
+    "title": "4  Practical Four",
+    "section": "10.1 Identifying routes that more than one airline flies",
+    "text": "10.1 Identifying routes that more than one airline flies\n\n# join the two datasets \nfull_data &lt;-full_join(data, air_data, by = \"carrier\" )\n\n# getting origin & destination wherein more than one carrier flies\nmulti_carrier_routes &lt;- data |&gt; \n  group_by(origin, dest) |&gt; \n  filter(n_distinct(carrier) &gt; 1)\nmulti_carrier_routes\n\n# A tibble: 276,735 × 19\n# Groups:   origin, dest [128]\n    year month   day dep_time sched_dep_time dep_delay arr_time sched_arr_time\n   &lt;int&gt; &lt;int&gt; &lt;int&gt;    &lt;int&gt;          &lt;int&gt;     &lt;dbl&gt;    &lt;int&gt;          &lt;int&gt;\n 1  2013     1     1      542            540         2      923            850\n 2  2013     1     1      554            600        -6      812            837\n 3  2013     1     1      554            558        -4      740            728\n 4  2013     1     1      555            600        -5      913            854\n 5  2013     1     1      557            600        -3      709            723\n 6  2013     1     1      557            600        -3      838            846\n 7  2013     1     1      558            600        -2      753            745\n 8  2013     1     1      558            600        -2      853            856\n 9  2013     1     1      558            600        -2      924            917\n10  2013     1     1      558            600        -2      923            937\n# ℹ 276,725 more rows\n# ℹ 11 more variables: arr_delay &lt;dbl&gt;, carrier &lt;chr&gt;, flight &lt;int&gt;,\n#   tailnum &lt;chr&gt;, origin &lt;chr&gt;, dest &lt;chr&gt;, air_time &lt;dbl&gt;, distance &lt;dbl&gt;,\n#   hour &lt;dbl&gt;, minute &lt;dbl&gt;, time_hour &lt;dttm&gt;",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Practical Four</span>"
+    ]
+  },
+  {
+    "objectID": "Practical Four.html#calculating-the-avg-arrival-delay-for-each-airline",
+    "href": "Practical Four.html#calculating-the-avg-arrival-delay-for-each-airline",
+    "title": "4  Practical Four",
+    "section": "10.2 Calculating the avg arrival delay for each airline",
+    "text": "10.2 Calculating the avg arrival delay for each airline\nUsing multi_carrier_routes\n\nsummary_routes &lt;- multi_carrier_routes |&gt; \n  group_by(origin, dest, carrier) |&gt; \n  summarise(\n    avg_delay = mean(arr_delay, na.rm = TRUE),\n    .groups = \"drop\"\n  ) |&gt; \n  arrange(avg_delay)\n\nsummary_routes\n\n# A tibble: 343 × 4\n   origin dest  carrier avg_delay\n   &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;       &lt;dbl&gt;\n 1 LGA    MSY   9E          -29  \n 2 JFK    BNA   DL          -27  \n 3 LGA    IND   DL          -26.5\n 4 JFK    STT   DL          -25.9\n 5 EWR    IAD   UA          -24  \n 6 LGA    CMH   9E          -23  \n 7 LGA    STL   EV          -23  \n 8 EWR    OMA   UA          -20.5\n 9 EWR    TPA   EV          -20  \n10 LGA    DFW   EV          -19.9\n# ℹ 333 more rows",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Practical Four</span>"
+    ]
+  },
+  {
+    "objectID": "Practical Four.html#whos-the-best-and-who-is-the-worst",
+    "href": "Practical Four.html#whos-the-best-and-who-is-the-worst",
+    "title": "4  Practical Four",
+    "section": "10.3 Who’s the best and, who is the worst?",
+    "text": "10.3 Who’s the best and, who is the worst?\nI added a delay_difference column so I don’t have to repeat this entire thing in step 7\n\nbest_worst_carrier &lt;- summary_routes |&gt; \n  group_by(origin, dest) |&gt; \n  summarise(\n    best_carrier = carrier[which.min(avg_delay)],\n    best_arr_delay = min(avg_delay),\n    worst_carrier = carrier[which.max(avg_delay)],\n    worst_arr_delay = max(avg_delay),\n    delay_diff = worst_arr_delay - best_arr_delay, # difference\n    .groups = \"drop\"\n  )\nbest_worst_carrier\n\n# A tibble: 128 × 7\n   origin dest  best_carrier best_arr_delay worst_carrier worst_arr_delay\n   &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;                 &lt;dbl&gt; &lt;chr&gt;                   &lt;dbl&gt;\n 1 EWR    ATL   9E                   -6.25  EV                      19.5 \n 2 EWR    AUS   WN                  -11.2   UA                       4.28\n 3 EWR    BDL   EV                    6.78  UA                      22.6 \n 4 EWR    BNA   WN                   -2.13  EV                      17.7 \n 5 EWR    BOS   EV                   -4.01  B6                       6.87\n 6 EWR    BWI   WN                    5.95  EV                      20.1 \n 7 EWR    CHS   UA                  -14     EV                      16.2 \n 8 EWR    CLE   EV                   -3.71  UA                       5.97\n 9 EWR    CLT   US                    0.920 EV                      20.5 \n10 EWR    CVG   9E                    1.40  EV                      21.2 \n# ℹ 118 more rows\n# ℹ 1 more variable: delay_diff &lt;dbl&gt;",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Practical Four</span>"
+    ]
+  },
+  {
+    "objectID": "Practical Four.html#calculating-differences",
+    "href": "Practical Four.html#calculating-differences",
+    "title": "4  Practical Four",
+    "section": "10.4 Calculating differences",
+    "text": "10.4 Calculating differences\n\nbest_worst_carrier |&gt; \n  slice_max(delay_diff, n = 1, with_ties = FALSE)\n\n# A tibble: 1 × 7\n  origin dest  best_carrier best_arr_delay worst_carrier worst_arr_delay\n  &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;                 &lt;dbl&gt; &lt;chr&gt;                   &lt;dbl&gt;\n1 JFK    ATL   9E                     1.40 EV                        128\n# ℹ 1 more variable: delay_diff &lt;dbl&gt;",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Practical Four</span>"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Statistical Computing Prac One",
+    "section": "",
+    "text": "Welcome to my world, my life, my family and, my friends!!!",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>index.html</span>"
+    ]
+  }
+]
